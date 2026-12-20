@@ -1,0 +1,39 @@
+package com.example.lab1.ui
+
+import androidx.compose.foundation.layout.*
+import androidx.compose.material3.*
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+
+@Composable
+fun ProfileScreen(
+    profile: UserProfile,
+    onNavigateBack: () -> Unit
+) {
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(24.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Center
+    ) {
+        Text(
+            text = "Профіль користувача",
+            style = MaterialTheme.typography.headlineMedium
+        )
+
+        Spacer(modifier = Modifier.height(24.dp))
+
+        Text(text = "Ім'я: ${profile.name}")
+        Text(text = "Email: ${profile.email}")
+        Text(text = "Вік: ${profile.age}")
+
+        Spacer(modifier = Modifier.height(24.dp))
+
+        Button(onClick = onNavigateBack) {
+            Text("Назад")
+        }
+    }
+}
